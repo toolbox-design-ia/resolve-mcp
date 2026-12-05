@@ -72,6 +72,10 @@ The token can also come from `RESOLVE_MCP_TOKEN` or `--token-file`. Without one 
 32 characters, or in a file others can read) the server does not start. Run it as the user who runs
 Resolve: scripting only reaches the Resolve of the same session.
 
+A Resolve call that never returns stops the whole HTTP server (fusionscript keeps Python's lock while it
+waits). On macOS, `scripts/resolve-mcp-vigia.sh <url> <launchd label>`, run by launchd every 60 s
+(`StartInterval`), restarts the service after three minutes without an answer.
+
 Environment variables: `RESOLVE_SCRIPT_LIB` (path to fusionscript) and `RESOLVE_SCRIPT_API`
 (Resolve's Developer/Scripting folder), both auto-detected on macOS, Windows and Linux;
 `RESOLVE_HOST` (connect to a Resolve on another machine with network
